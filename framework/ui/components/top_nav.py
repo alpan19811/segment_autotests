@@ -36,6 +36,3 @@ class TopNavComponent:
     def go_to_results(self) -> None:
         """Переход в раздел «Выдача результата» (иконка assignment_turned_in)."""
         self.page.get_by_role("link", name="assignment_turned_in").click()
-
-
-

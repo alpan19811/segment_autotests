@@ -33,5 +33,3 @@ class LoginPage(BasePage):
 
         # Инвертированная Web-First Assertion: ждём, пока браузер покинет страницу логина
         expect(self.page).not_to_have_url(f"{self.base_url}/login?next=/")
-
-

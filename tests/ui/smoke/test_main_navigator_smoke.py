@@ -77,5 +77,3 @@ def test_main_sections_and_interactive_elements_smoke(auth_page: Page) -> None:
     with allure.step("Перейти в раздел «Выдача результата» и подтвердить загрузку раздела"):
         top_nav.go_to_results()
         results_page.assert_is_loaded()
-
-

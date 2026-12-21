@@ -25,7 +25,7 @@ from typing import Any
 
 import allure
 import pytest
-from playwright.sync_api import Browser, BrowserContext, Page
+from playwright.sync_api import Browser, BrowserContext, Page, StorageState
 
 from framework.config.settings import ALL_VIEWPORTS, settings
 from framework.ui.pages.login_page import LoginPage
@@ -55,11 +55,7 @@ def pytest_generate_tests(metafunc: pytest.Metafunc) -> None:
     if "viewport_size" in metafunc.fixturenames:
         use_matrix = bool(metafunc.config.getoption("--ui-matrix"))
         # Запятая в `((w, h),)` обязательна: она делает кортеж из одного элемента
-        viewports = (
-            ALL_VIEWPORTS
-            if use_matrix
-            else ((settings.ui_viewport_width, settings.ui_viewport_height),)
-        )
+        viewports = ALL_VIEWPORTS if use_matrix else ((settings.ui_viewport_width, settings.ui_viewport_height),)
         # ids задают читаемые суффиксы в имени запуска (например, `[1376x768-chromium]`)
         metafunc.parametrize(
             "viewport_size",
@@ -87,17 +83,14 @@ def base_context_options() -> dict[str, Any]:
 def authenticated_storage_state(
     browser: Browser,
     base_context_options: dict[str, Any],
-) -> dict[str, Any]:
+) -> StorageState:
     """
     Выполняет авторизацию 1 раз на всю сессию и возвращает снимок кук/localStorage в памяти.
     Секреты не записываются на диск, что безопасно для общих CI-раннеров.
     """
     # Падаем сразу с понятным сообщением, если не заданы учётные данные
     if not settings.test_user_login or not settings.test_user_password:
-        pytest.fail(
-            "Не заданы TEST_USER_LOGIN и TEST_USER_PASSWORD. "
-            "Заполните их в файле .env или в переменных окружения CI."
-        )
+        pytest.fail("Не заданы TEST_USER_LOGIN и TEST_USER_PASSWORD. Заполните их в файле .env или в переменных окружения CI.")
 
     # `**dict` распаковывает словарь в именованные аргументы вызова
     context = browser.new_context(**base_context_options)
@@ -120,7 +113,7 @@ def authenticated_storage_state(
 def auth_page(
     browser: Browser,
     base_context_options: dict[str, Any],
-    authenticated_storage_state: dict[str, Any],
+    authenticated_storage_state: StorageState,
     viewport_size: tuple[int, int],
     request: pytest.FixtureRequest,
 ) -> Generator[Page, None, None]:
@@ -184,5 +177,3 @@ def pytest_runtest_makereport(
     outcome = yield
     rep = outcome.get_result()
     setattr(item, f"rep_{rep.when}", rep)
-
-

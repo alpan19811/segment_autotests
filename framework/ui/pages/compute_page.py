@@ -21,4 +21,3 @@ class ComputePage(BasePage):
         поэтому проверка устойчива к query-параметрам и окончанию пути (например, `/compute`).
         """
         self.assert_section_opened(section_title="Вычисления", expected_url_part="/comput")
-

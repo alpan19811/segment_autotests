@@ -41,9 +41,7 @@ class BasePage:
 
         # Поиск сужен до блока `<nav aria-label="Навигационная цепочка">`;
         # `exact=True` исключает частичное совпадение (например, «Загрузка» и «Загрузка файлов»)
-        breadcrumb = self.page.get_by_role("navigation", name="Навигационная цепочка").get_by_text(
-            section_title, exact=True
-        )
+        breadcrumb = self.page.get_by_role("navigation", name="Навигационная цепочка").get_by_text(section_title, exact=True)
         expect(breadcrumb).to_be_visible()
 
     @property
@@ -54,5 +52,3 @@ class BasePage:
         при этом Playwright заново вычисляет локатор под текущее состояние DOM при каждом обращении.
         """
         return self.page.get_by_role("button", name="Закрыть")
-
-

@@ -25,9 +25,7 @@ class RepositoryPage(BasePage):
         self.assert_section_opened(section_title="Репозиторий", expected_url_part="/repositor")
         # `get_by_role("button", name=...)` ищет кнопку по ARIA-роли и видимому тексту;
         # `expect(...).to_be_visible()` использует автоожидание вместо жёстких пауз
-        expect(
-            self.page.get_by_role("button", name="Заявка на выделение вычислительных мощностей")
-        ).to_be_visible()
+        expect(self.page.get_by_role("button", name="Заявка на выделение вычислительных мощностей")).to_be_visible()
 
     def open_and_close_compute_allocation_modal(self) -> None:
         """
@@ -52,4 +50,3 @@ class RepositoryPage(BasePage):
 
         self.dialog_close_button.click()
         expect(self.dialog_close_button).to_be_hidden()
-

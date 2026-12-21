@@ -23,4 +23,3 @@ class ResultsPage(BasePage):
         поэтому проверка устойчива к query-параметрам и окончанию пути (например, `/results`).
         """
         self.assert_section_opened(section_title="Выдача результата", expected_url_part="/result")
-

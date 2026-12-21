@@ -51,16 +51,3 @@ class UploadPage(BasePage):
             files_tab.click()
 
         expect(self.page.get_by_role("heading", name="Мои файлы")).to_be_visible()
-
-
-
-
-
-
-
-
-
-
-
-
-
