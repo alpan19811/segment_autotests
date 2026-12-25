@@ -146,7 +146,14 @@ class UploadsApiClient(BaseApiClient):
                 }
             ],
         }
-        return self.post(f"{self.UPLOADS_PATH}name-conflicts/", json_body=body)
+        extra_headers: dict[str, str] = {}
+        if settings.api_token.strip():
+            extra_headers["Authorization"] = f"Token {settings.api_token.strip()}"
+        return self.post(
+            f"{self.UPLOADS_PATH}name-conflicts/",
+            json_body=body,
+            headers=extra_headers or None,
+        )
 
     @allure.step("Загрузить файл {file_path} потоково в реестр {registry_uid}")
     def stream_upload(
