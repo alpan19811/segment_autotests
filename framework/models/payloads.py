@@ -74,13 +74,14 @@ def build_upload_create_payload(
     file_name: str,
     file_size: int,
     content_type: str = "application/octet-stream",
+    encrypt: bool = False,
 ) -> dict[str, Any]:
     """Формирует тело запроса для старта сессии загрузки (`POST /api/uploads/`)."""
     return {
         "file_name": file_name,
         "file_size": file_size,
         "content_type": content_type,
-        "encrypt": False,
+        "encrypt": encrypt,
         "registry_id": registry_uid,
         "relative_path": file_name,
         "on_conflict": "reject",

@@ -27,6 +27,7 @@ from framework.api.auth_client import AuthApiClient
 from framework.api.moderation_client import ModerationApiClient
 from framework.api.registries_client import RegistriesApiClient
 from framework.api.requests_client import RequestsApiClient
+from framework.api.storage_admin_client import StorageAdminApiClient
 from framework.api.uploads_client import UploadsApiClient
 from framework.auth.session import ApiAuthContext, build_api_auth_context
 from framework.config.settings import settings
@@ -107,6 +108,21 @@ def requests_api_client(
     client = RequestsApiClient(settings, verified_api_auth_context)
     yield client
     client.close()
+
+
+@pytest.fixture(scope="session")
+def storage_admin_api_client(
+    verified_api_auth_context: ApiAuthContext,
+) -> Generator[StorageAdminApiClient, None, None]:
+    """
+    Создаёт сервисный клиент этапов техподдержки и администратора хранилища
+    для согласования реестра и перевода его в статус «В безопасном хранилище».
+    """
+    client = StorageAdminApiClient(settings, verified_api_auth_context)
+    try:
+        yield client
+    finally:
+        client.close()
 
 
 # --- Блок 3: Подготовка изолированных данных и гарантированная очистка ---

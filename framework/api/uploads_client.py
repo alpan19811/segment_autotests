@@ -37,6 +37,7 @@ class UploadsApiClient(BaseApiClient):
         file_name: str,
         file_size: int,
         content_type: str = "application/octet-stream",
+        encrypt: bool = False,
     ) -> httpx.Response:
         """Создаёт сессию загрузки (`POST /api/uploads/`)."""
         body = build_upload_create_payload(
@@ -44,6 +45,7 @@ class UploadsApiClient(BaseApiClient):
             file_name=file_name,
             file_size=file_size,
             content_type=content_type,
+            encrypt=encrypt,
         )
         return self.post(self.UPLOADS_PATH, json_body=body)
 
@@ -105,6 +107,20 @@ class UploadsApiClient(BaseApiClient):
     ) -> httpx.Response:
         """Финализирует сборку файла в хранилище (`POST /api/uploads/{uid}/complete/`)."""
         body = build_upload_parts_payload(etag=etag, size=size, part_number=part_number)
+        return self.post(f"{self.UPLOADS_PATH}{upload_uid}/complete/", json_body=body)
+
+    @allure.step("Завершить загрузку пустого файла (0 байт) {upload_uid}")
+    def complete_empty_upload(
+        self,
+        upload_uid: str,
+        *,
+        registry_uid: str,
+    ) -> httpx.Response:
+        """Финализирует загрузку файла нулевого размера (`POST /api/uploads/{uid}/complete/` с `parts=[]`)."""
+        body: dict[str, Any] = {
+            "parts": [],
+            "registry_id": registry_uid,
+        }
         return self.post(f"{self.UPLOADS_PATH}{upload_uid}/complete/", json_body=body)
 
     @allure.step("Установить эталонный MD5 для загрузки {upload_uid}")
